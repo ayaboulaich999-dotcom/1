@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathFinder AI | Bridging the Career Gap</title>
+    <!-- Fonts & Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --navy: #1A237E;
+            --navy-light: #283593;
+            --success: #2E7D32;
+            --accent: #00C853;
+            --bg-light: #F8FAFC;
+            --glass: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body { background-color: var(--bg-light); color: #333; overflow-x: hidden; }
+
+        /* Navigation */
+        nav {
+            position: sticky; top: 0; z-index: 1000;
+            background: var(--glass); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-weight: 700; color: var(--navy); font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 5% 40px; text-align: center;
+            background: radial-gradient(circle at top right, #e8eaf6, transparent);
+        }
+        .hero h1 { 
+            font-size: 3rem; color: var(--navy); margin-bottom: 1rem; 
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .hero p { font-size: 1.2rem; color: #666; max-width: 700px; margin: 0 auto; }
+
+        /* Main Hub */
+        .analysis-hub {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+            padding: 40px 5%; max-width: 1200px; margin: 0 auto;
+        }
+
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(10px);
+            border-radius: 20px; border: 1px solid var(--glass-border);
+            padding: 30px; box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        textarea {
+            width: 100%; height: 200px; border-radius: 12px; border: 1px solid #ddd;
+            padding: 15px; font-size: 1rem; resize: none; outline: none;
+        }
+
+        /* Upload Zone with Scanning Animation */
+        .upload-zone {
+            border: 2px dashed #cbd5e1; border-radius: 12px;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; height: 200px; cursor: pointer;
+            position: relative; overflow: hidden; background: #fff;
+        }
+        .upload-zone:hover { border-color: var(--navy); }
+        
+        .scanner-line {
+            position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--navy); box-shadow: 0 0 15px var(--navy);
+            display: none; z-index: 5;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        /* Action Button */
+        .btn-analyze {
+            grid-column: span 2; width: 100%; padding: 18px;
+            background: var(--navy); color: white; border: none;
+            border-radius: 12px; font-size: 1.1rem; font-weight: 600;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(26, 35, 126, 0.3);
+            transition: all 0.3s;
+        }
+        .btn-analyze:hover { background: var(--navy-light); transform: translateY(-2px); }
+
+        /* Dashboard (Hidden initially) */
+        #results-dashboard { 
+            display: none; padding: 40px 5%; max-width: 1200px; margin: 0 auto; 
+            animation: fadeIn 1s ease;
+        }
+
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
+
+        .score-circle {
+            width: 150px; height: 150px; border-radius: 50%;
+            border: 10px solid var(--success); display: flex;
+            align-items: center; justify-content: center;
+            font-size: 2.5rem; font-weight: 700; color: var(--navy);
+            margin: 0 auto 20px;
+        }
+
+        .gap-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .gap-table th { text-align: left; padding: 12px; border-bottom: 2px solid #eee; }
+        .gap-table td { padding: 12px; border-bottom: 1px solid #eee; }
+
+        .course-card {
+            background: #fff; border-left: 5px solid var(--navy);
+            padding: 15px; margin-bottom: 15px; border-radius: 0 10px 10px 0;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        footer {
+            background: var(--navy); color: white; padding: 40px 5%;
+            margin-top: 60px; text-align: center;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo"><i class="fas fa-microchip"></i> PathFinder AI</div>
+    <div class="links">
+        <a href="#" style="text-decoration:none; color:var(--navy); font-weight:600;">Home</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>PathFinder AI: Your Roadmap to the Perfect Job</h1>
+    <p>Align your skills with market demands using advanced Gemini AI analysis. Upload your CV and paste the job description to begin.</p>
+</section>
+
+<section class="analysis-hub">
+    <div class="glass-card">
+        <h3><i class="fas fa-file-alt"></i> Job Description</h3>
+        <p style="margin-bottom: 10px; font-size: 0.9rem; color: #666;">Paste the target job requirements below:</p>
+        <textarea id="jd-input" placeholder="e.g. We are looking for a Software Engineer with experience in React, Node.js, and Cloud architectures..."></textarea>
+    </div>
+
+    <div class="glass-card" style="display: flex; flex-direction: column;">
+        <h3><i class="fas fa-id-badge"></i> Resume Upload</h3>
+        <p style="margin-bottom: 10px; font-size: 0.9rem; color: #666;">Upload Image or PDF version of your CV:</p>
+        <div class="upload-zone" id="drop-zone">
+            <div class="scanner-line" id="scanner"></div>
+            <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--navy); margin-bottom: 10px;"></i>
+            <p id="file-name">Drag & Drop or Click to Upload</p>
+            <input type="file" id="file-input" hidden accept="image/*,.pdf">
+        </div>
+    </div>
+
+    <button class="btn-analyze" onclick="startAnalysis()">
+        <i class="fas fa-bolt"></i> Analyze Compatibility
+    </button>
+</section>
+
+<section id="results-dashboard">
+    <div class="dashboard-grid">
+        <!-- Sidebar: Score and Tips -->
+        <div class="glass-card">
+            <h3 style="text-align:center; margin-bottom:20px;">Compatibility Score</h3>
+            <div class="score-circle" id="score-val">0%</div>
+            <div id="tips-container">
+                <!-- Arabic Tips will go here -->
+            </div>
+        </div>
+
+        <!-- Main View: Gaps and Courses -->
+        <div class="glass-card">
+            <h3><i class="fas fa-chart-pie"></i> Skill Gap Analysis</h3>
+            <table class="gap-table">
+                <thead>
+                    <tr>
+                        <th>Required Skill</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="gap-table-body">
+                    <!-- Rows will be injected here -->
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 40px;"><i class="fas fa-graduation-cap"></i> Recommended Learning Pathway</h3>
+            <div id="course-container">
+                <!-- Courses injected here -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 PathFinder AI - Empowering the Next Generation of Professionals</p>
+    <p style="margin-top:10px; font-size:0.8rem; opacity:0.7;">Privacy Policy | Terms of Service | Contact Support</p>
+</footer>
+
+<script>
+    // Handle File Upload Interaction
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const fileNameDisplay = document.getElementById('file-name');
+    const scanner = document.getElementById('scanner');
+
+    dropZone.onclick = () => fileInput.click();
+
+    fileInput.onchange = (e) => {
+        if(e.target.files.length > 0) {
+            fileNameDisplay.innerText = `Selected: ${e.target.files[0].name}`;
+            fileNameDisplay.style.color = 'var(--success)';
+        }
+    };
+
+    function startAnalysis() {
+        const jd = document.getElementById('jd-input').value;
+        if(!jd) { alert("Please enter a Job Description"); return; }
+
+        // Start Animation
+        scanner.style.display = 'block';
+        scanner.style.animation = 'scan 2s linear infinite';
+        
+        // Simulate API Call delay
+        setTimeout(() => {
+            scanner.style.animation = 'none';
+            scanner.style.display = 'none';
+            renderResults(mockAIResponse);
+            document.getElementById('results-dashboard').style.display = 'block';
+            window.scrollTo({ top: document.getElementById('results-dashboard').offsetTop - 100, behavior: 'smooth' });
+        }, 3000);
+    }
+
+    // This represents the JSON output expected from the Gemini 1.5 Flash Engine
+    const mockAIResponse = {
+        "compatibility_score": 78,
+        "strengths": ["React Development", "UI/UX Design", "English Fluency"],
+        "missing_keywords": ["Node.js", "Docker", "AWS", "Agile Methodologies"],
+        "actionable_tips": [
+            "أضف مشاريع عملية توضح خبرتك في تقنيات الـ Backend.",
+            "قم بتضمين شهاداتك المتعلقة بالحوسبة السحابية (Cloud) بشكل أوضح.",
+            "استخدم أفعال قوية (Action Verbs) لوصف مهامك السابقة."
+        ],
+        "recommended_skills": [
+            { "name": "Full-Stack Node.js Course", "provider": "Coursera" },
+            { "name": "Docker & Kubernetes Mastery", "provider": "Udemy" }
+        ]
+    };
+
+    function renderResults(data) {
+        // Update Score
+        document.getElementById('score-val').innerText = `${data.compatibility_score}%`;
+        
+        // Update Tips (Arabic)
+        const tipsContainer = document.getElementById('tips-container');
+        tipsContainer.innerHTML = '<h4>نصائح التحسين:</h4>';
+        data.actionable_tips.forEach(tip => {
+            tipsContainer.innerHTML += `<p style="font-size:0.9rem; margin-top:10px; color:#444;"><i class="fas fa-check-circle" style="color:var(--success)"></i> ${tip}</p>`;
+        });
+
+        // Update Gap Table
+        const tableBody = document.getElementById('gap-table-body');
+        tableBody.innerHTML = '';
+        data.missing_keywords.forEach(skill => {
+            tableBody.innerHTML += `<tr><td>${skill}</td><td><span style="color:#d32f2f;"><i class="fas fa-times"></i> Missing</span></td></tr>`;
+        });
+        data.strengths.forEach(skill => {
+            tableBody.innerHTML += `<tr><td>${skill}</td><td><span style="color:var(--success);"><i class="fas fa-check"></i> Matched</span></td></tr>`;
+        });
+
+        // Update Courses
+        const courseContainer = document.getElementById('course-container');
+        courseContainer.innerHTML = '';
+        data.recommended_skills.forEach(course => {
+            courseContainer.innerHTML += `
+                <div class="course-card">
+                    <div>
+                        <strong>${course.name}</strong><br>
+                        <small>${course.provider}</small>
+                    </div>
+                    <button style="padding:5px 15px; border-radius:5px; border:1px solid var(--navy); background:none; cursor:pointer;">View Course</button>
+                </div>
+            `;
+        });
+    }
+</script>
+
+</body>
+</html>
